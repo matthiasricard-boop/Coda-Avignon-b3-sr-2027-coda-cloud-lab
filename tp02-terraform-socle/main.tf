@@ -35,9 +35,9 @@ resource "aws_subnet" "public" {
   #   - cidr_block: use cidrsubnet(var.vpc_cidr, 8, count.index)
   #   - availability_zone: pick local.azs[count.index]
   #   - map_public_ip_on_launch: instances must get a public IP automatically
-  cidr_block              = null # TODO
-  availability_zone       = null # TODO
-  map_public_ip_on_launch = null # TODO
+  cidr_block              = cidrsubnet(var.vpc_cidr, 8, count.index)
+  availability_zone       = local.azs[count.index]
+  map_public_ip_on_launch = true
 
   tags = {
     Name = "${local.name}-public-${local.azs[count.index]}"
