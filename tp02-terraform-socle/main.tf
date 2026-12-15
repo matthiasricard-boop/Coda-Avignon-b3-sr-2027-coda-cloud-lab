@@ -59,6 +59,10 @@ resource "aws_subnet" "private" {
 
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id
+route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.igw.id
+  }
 
   # TODO 2: add a "route" block that sends all traffic (0.0.0.0/0)
   #   to the Internet Gateway created above. Without it, the subnet is not public!
@@ -93,13 +97,19 @@ resource "aws_security_group" "web" {
 resource "aws_vpc_security_group_ingress_rule" "http" {
   security_group_id = aws_security_group.web.id
   description       = "HTTP"
-  # TODO
+  cidr_ipv4   = "0.0.0.0/0"
+  from_port   = 80
+  ip_protocol = "tcp"
+  to_port     = 80
 }
 
 resource "aws_vpc_security_group_ingress_rule" "ssh" {
   security_group_id = aws_security_group.web.id
   description       = "SSH admin"
-  # TODO
+  cidr_ipv4   = "172.166.156.170/32"
+  from_port   = 22
+  ip_protocol = "tcp"
+  to_port     = 22
 }
 
 resource "aws_vpc_security_group_egress_rule" "all" {
